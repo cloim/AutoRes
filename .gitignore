@@ -1,0 +1,22 @@
+# Build output
+/target/
+/dist/
+*.pdb
+
+# Development and design notes stay local
+/docs/
+
+# Environment and secrets
+.env
+.env.*
+
+# Editors and IDEs
+.vscode/
+.idea/
+*.swp
+*~
+
+# OS artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
