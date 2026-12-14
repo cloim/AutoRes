@@ -38,7 +38,8 @@ fn start_hook(agent: &std::path::Path, reset: &str) -> (Child, std::sync::mpsc::
     // cmd.exe parses its own quotes, so pass the command line without Rust's argument escaping.
     let mut parent = Command::new(agent)
         .raw_arg(format!(r#"/d /s /c ""{hook}" antigravity-hook""#))
-        .env("ORCA_PANE_KEY", "test-pane")
+        // The hook must work in any terminal, not only an Orca pane.
+        .env_remove("ORCA_PANE_KEY")
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
         .spawn()

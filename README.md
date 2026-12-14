@@ -71,7 +71,7 @@ Orca에서 Codex 탭을 열 때는 **Agents → Codex → Command**에 `%LOCALAP
 
 ### Antigravity 자동 재개
 
-한도 오류에 `Resets in 4h53m52s`처럼 복원까지 남은 시간이 있으면 그 시간과 15초를 기다린 뒤 같은 실행을 이어 갑니다. 탭을 닫아 `agy.exe`가 종료되면 기다림도 끝납니다. 현재는 Orca 터미널 탭(`ORCA_PANE_KEY`가 있는 환경)에서만 동작합니다.
+한도 오류에 `Resets in 4h53m52s`처럼 복원까지 남은 시간이 있으면 그 시간과 15초를 기다린 뒤 같은 실행을 이어 갑니다. 탭이나 창을 닫아 `agy.exe`가 종료되면 기다림도 끝납니다. 일반 PowerShell, Windows Terminal, Orca 등 어느 터미널에서 실행해도 동작합니다.
 
 ## 동작 방식
 

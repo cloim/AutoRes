@@ -129,8 +129,8 @@ pub fn reset_delay(event: &Value) -> Option<f64> {
     (minimum <= delay && delay <= MAX_COOLDOWN).then_some(delay + RESET_GRACE)
 }
 
-pub fn decide(event: &Value, orca_pane: bool, wait: impl FnOnce(f64) -> bool) -> Value {
-    if orca_pane && event.is_object() && reset_delay(event).is_some_and(wait) {
+pub fn decide(event: &Value, wait: impl FnOnce(f64) -> bool) -> Value {
+    if event.is_object() && reset_delay(event).is_some_and(wait) {
         return continue_reply();
     }
     stop_reply()
@@ -186,10 +186,7 @@ pub fn hook_main() {
         .ok()
         .and_then(|_| serde_json::from_str(&input).ok())
     {
-        Some(event) => {
-            let orca_pane = std::env::var_os("ORCA_PANE_KEY").is_some_and(|key| !key.is_empty());
-            decide(&event, orca_pane, wait_for_reset)
-        }
+        Some(event) => decide(&event, wait_for_reset),
         None => stop_reply(),
     };
     println!("{reply}");
@@ -223,7 +220,7 @@ mod tests {
     #[test]
     fn resumes_same_hook_after_reported_reset() {
         let mut waited = None;
-        let reply = decide(&stop_event(json!({})), true, |seconds| {
+        let reply = decide(&stop_event(json!({})), |seconds| {
             waited = Some(seconds);
             true
         });
@@ -277,20 +274,18 @@ mod tests {
     }
 
     #[test]
-    fn only_acts_in_orca_and_stops_when_process_exits() {
+    fn stops_when_process_exits_or_event_is_not_a_quota_stop() {
+        assert_eq!(decide(&stop_event(json!({})), |_| false), stop_reply());
         let mut called = false;
+        let other = stop_event(json!({"terminationReason": "USER_CANCELED"}));
         assert_eq!(
-            decide(&stop_event(json!({})), false, |_| {
+            decide(&other, |_| {
                 called = true;
                 true
             }),
             stop_reply()
         );
         assert!(!called);
-        assert_eq!(
-            decide(&stop_event(json!({})), true, |_| false),
-            stop_reply()
-        );
     }
 
     #[test]
