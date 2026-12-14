@@ -18,8 +18,6 @@ use crate::util::{home_key, now, resolve, sha256_hex, warn};
 pub const POLL_SECONDS: i64 = 60;
 pub const SOCKET_STARTUP_GRACE: i64 = 120;
 pub const CONTINUATION: &str = "사용 한도가 복원되었습니다. 중단된 작업을 이어서 진행해 주세요.";
-/// `orca_auto_resume` is the client name of the Python predecessor; its sessions stay resumable.
-const PROXY_ORIGINATORS: [&str; 2] = [codex::CLIENT_NAME, "orca_auto_resume"];
 
 // Fixed patterns covered by tests. A pattern that fails to build matches nothing.
 static TAB_SOCKET_NAME: LazyLock<Option<Regex>> =
@@ -243,9 +241,7 @@ pub fn locate_rollout(home: &Path, thread_id: &str) -> CodexResult<PathBuf> {
             .and_then(Value::as_str)
             .unwrap_or_default();
         // App Server labels the proxy-launched Windows TUI as vscode.
-        if source == Some("cli")
-            || (source == Some("vscode") && PROXY_ORIGINATORS.contains(&originator))
-        {
+        if source == Some("cli") || (source == Some("vscode") && originator == codex::CLIENT_NAME) {
             return Ok(candidate);
         }
     }

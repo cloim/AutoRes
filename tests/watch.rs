@@ -550,10 +550,8 @@ fn poll_cleans_up_only_old_refused_managed_sockets() {
 fn recognizes_the_windows_proxy_tui_rollout() {
     let lab = Lab::new();
     let thread = "11111111-2222-4333-8444-555555555555";
-    for originator in ["autores", "orca_auto_resume"] {
-        let path = write_rollout(&lab.home, thread, "vscode", originator);
-        assert_eq!(watch::locate_rollout(&lab.home, thread).unwrap(), path);
-    }
+    let path = write_rollout(&lab.home, thread, "vscode", autores::codex::CLIENT_NAME);
+    assert_eq!(watch::locate_rollout(&lab.home, thread).unwrap(), path);
     write_rollout(&lab.home, thread, "vscode", "unrelated_client");
     assert!(watch::locate_rollout(&lab.home, thread).is_err());
 }
