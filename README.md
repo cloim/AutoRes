@@ -20,24 +20,23 @@ Codex CLI와 Antigravity CLI 세션이 사용 한도에 걸려 멈추면, 한도
 
 ## 설치
 
-1. [Releases](../../releases)에서 `autores-<버전>-x86_64-pc-windows-msvc.zip`을 내려받아 압축을 풉니다.
-2. 압축을 푼 폴더에서 설치합니다.
+[Releases](../../releases)에서 `AutoRes-Setup-<버전>.exe`를 내려받아 실행하고 **설치**를 누르면 끝입니다. 관리자 권한은 필요하지 않습니다. 설치가 끝난 뒤 새로 연 터미널 창부터 바로 사용할 수 있습니다.
 
-   ```powershell
-   .\autores.exe install
-   ```
+> 코드 서명이 없어 Windows SmartScreen이 경고할 수 있습니다. **추가 정보 → 실행**을 누르세요. 내려받은 파일은 함께 올린 `.sha256` 값과 비교해 확인할 수 있습니다.
 
-3. 새 PowerShell 창을 엽니다.
-
-설치는 현재 사용자 범위에서만 이루어지며 관리자 권한이 필요하지 않습니다.
+설치 프로그램은 현재 사용자 범위에서 다음을 처리합니다.
 
 - 실행 파일을 `%LOCALAPPDATA%\Programs\AutoRes`에 복사합니다.
 - 1분마다 실행되는 작업 스케줄러 작업 `AutoRes`를 등록합니다. 창 없이 `autoresw.exe poll`을 실행합니다.
 - 상태 폴더 `%LOCALAPPDATA%\AutoRes`를 만들고, Codex가 요구하는 대로 소켓 폴더를 현재 사용자 전용으로 설정합니다.
-- PowerShell 프로필에 `autoresume`, `autoreset`, `codex` 명령을 추가합니다. `codex`를 감싸지 않으려면 `--no-codex-wrapper`를 붙이세요.
-- `~/.gemini`가 있으면 Antigravity `Stop` 훅을 `~/.gemini/config/hooks.json`에 등록합니다. 건너뛰려면 `--no-antigravity`를 붙이세요.
+- PowerShell 프로필에 `autoresume`, `autoreset`, `codex` 명령을 추가합니다.
+- `~/.gemini`가 있으면 Antigravity `Stop` 훅을 `~/.gemini/config/hooks.json`에 등록합니다.
 
-다시 설치하면 같은 설정을 덮어씁니다. 제거는 `autores uninstall`입니다. 실행 파일과 상태 폴더는 남겨 두므로 필요 없으면 직접 지우세요.
+새 버전도 같은 방법으로 덮어 설치합니다. 제거는 **설정 → 앱**에서 AutoRes를 제거하면 됩니다. 상태 폴더 `%LOCALAPPDATA%\AutoRes`는 남겨 두므로 필요 없으면 직접 지우세요.
+
+### zip으로 설치
+
+`autores-<버전>-x86_64-pc-windows-msvc.zip`을 풀고 그 폴더에서 `.\autores.exe install`을 실행해도 같은 설정이 됩니다. `codex`를 감싸지 않으려면 `--no-codex-wrapper`, Antigravity 훅을 건너뛰려면 `--no-antigravity`를 붙이세요. 이 방식의 제거는 `autores uninstall`이며, 실행 파일과 상태 폴더는 직접 지워야 합니다.
 
 ## 사용법
 
@@ -85,6 +84,8 @@ Orca에서 Codex 탭을 열 때는 **Agents → Codex → Command**에 `%LOCALAP
 cargo test
 cargo test --test live_codex -- --ignored   # 로그인된 Codex CLI가 필요
 cargo build --release
+# 설치 파일: Inno Setup 6 필요, dist\AutoRes-Setup-<버전>.exe 생성
+iscc /DAppVersion=0.1.1 installer\autores.iss
 ```
 
 `AUTORES_STATE_DIR`로 상태 폴더를, `AUTORES_CODEX`로 Codex 실행 파일 경로를 바꿀 수 있습니다.

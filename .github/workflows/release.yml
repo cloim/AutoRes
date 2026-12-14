@@ -25,8 +25,23 @@ jobs:
           $hash = (Get-FileHash "dist/$name.zip" -Algorithm SHA256).Hash.ToLower()
           # LF only, so `sha256sum -c` also works on Linux and Git Bash.
           [System.IO.File]::WriteAllText("$PWD/dist/$name.zip.sha256", "$hash  $name.zip`n")
+      - name: Installer
+        shell: pwsh
+        run: |
+          $iscc = Join-Path ${env:ProgramFiles(x86)} 'Inno Setup 6\ISCC.exe'
+          # The runner image may lack Inno Setup or ship one without the Korean messages.
+          if (-not (Test-Path (Join-Path (Split-Path $iscc) 'Languages\Korean.isl'))) {
+            choco upgrade innosetup -y --no-progress
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          }
+          $version = '${{ github.ref_name }}'.TrimStart('v')
+          & $iscc /Q "/DAppVersion=$version" installer/autores.iss
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $name = "AutoRes-Setup-$version.exe"
+          $hash = (Get-FileHash "dist/$name" -Algorithm SHA256).Hash.ToLower()
+          [System.IO.File]::WriteAllText("$PWD/dist/$name.sha256", "$hash  $name`n")
       - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}
         shell: pwsh
-        run: gh release create "${{ github.ref_name }}" dist/*.zip dist/*.sha256 --title "${{ github.ref_name }}" --generate-notes
+        run: gh release create "${{ github.ref_name }}" dist/*.exe dist/*.zip dist/*.sha256 --title "${{ github.ref_name }}" --generate-notes
