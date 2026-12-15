@@ -29,7 +29,7 @@ Codex CLI와 Antigravity CLI 세션이 사용 한도에 걸려 멈추면, 한도
 - 실행 파일을 `%LOCALAPPDATA%\Programs\AutoRes`에 복사합니다.
 - 1분마다 실행되는 작업 스케줄러 작업 `AutoRes`를 등록합니다. 창 없이 `autoresw.exe poll`을 실행합니다.
 - 상태 폴더 `%LOCALAPPDATA%\AutoRes`를 만들고, Codex가 요구하는 대로 소켓 폴더를 현재 사용자 전용으로 설정합니다.
-- PowerShell 프로필에 `autoresume`, `autoreset`, `codex` 명령을 추가합니다.
+- PowerShell 프로필에 `autoresume`, `autoreset`, `codex` 명령을 추가합니다. 기존 내용과 인코딩(UTF-8, UTF-16)은 그대로 둡니다. CP949 같은 ANSI 인코딩 프로필이면 아무것도 바꾸지 않고 멈추므로, 메모장에서 'UTF-8(BOM)'으로 다시 저장한 뒤 설치하세요.
 - `~/.gemini`가 있으면 Antigravity `Stop` 훅을 `~/.gemini/config/hooks.json`에 등록합니다.
 
 새 버전도 같은 방법으로 덮어 설치합니다. 제거는 **설정 → 앱**에서 AutoRes를 제거하면 됩니다. 상태 폴더 `%LOCALAPPDATA%\AutoRes`는 남겨 두므로 필요 없으면 직접 지우세요.
