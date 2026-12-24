@@ -22,6 +22,7 @@ AppSupportURL=https://github.com/cloim/AutoRes/issues
 DefaultDirName={localappdata}\Programs\AutoRes
 DisableDirPage=yes
 DisableProgramGroupPage=yes
+UsePreviousTasks=no
 PrivilegesRequired=lowest
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
@@ -36,6 +37,9 @@ UninstallDisplayIcon={app}\autores.exe
 
 [Languages]
 Name: "korean"; MessagesFile: "compiler:Languages\Korean.isl"
+
+[Tasks]
+Name: "antigravity"; Description: "Antigravity CLI(agy) 자동 재개 훅 등록 (Orca 밖에서 직접 실행 시)"; Flags: unchecked
 
 [Files]
 Source: "{#BinDir}\autores.exe"; DestDir: "{tmp}"; Flags: ignoreversion
@@ -72,13 +76,17 @@ procedure CurStepChanged(CurStep: TSetupStep);
 var
   ResultCode: Integer;
   Log: String;
+  InstallArgs: String;
 begin
   if CurStep <> ssPostInstall then
     exit;
   WizardForm.StatusLabel.Caption := '감시 작업과 PowerShell 명령을 등록하는 중입니다...';
   Log := ExpandConstant('{tmp}\install.log');
+  InstallArgs := 'install';
+  if not WizardIsTaskSelected('antigravity') then
+    InstallArgs := InstallArgs + ' --no-antigravity';
   if not Exec(ExpandConstant('{cmd}'),
-      '/d /s /c ""' + ExpandConstant('{tmp}\autores.exe') + '" install > "' + Log + '" 2>&1"',
+      '/d /s /c ""' + ExpandConstant('{tmp}\autores.exe') + '" ' + InstallArgs + ' > "' + Log + '" 2>&1"',
       ExpandConstant('{tmp}'), SW_HIDE, ewWaitUntilTerminated, ResultCode) or (ResultCode <> 0) then
   begin
     InstallFailed := True;

@@ -30,13 +30,13 @@ Codex CLI와 Antigravity CLI 세션이 사용 한도에 걸려 멈추면, 한도
 - 1분마다 실행되는 작업 스케줄러 작업 `AutoRes`를 등록합니다. 창 없이 `autoresw.exe poll`을 실행합니다.
 - 상태 폴더 `%LOCALAPPDATA%\AutoRes`를 만들고, Codex가 요구하는 대로 소켓 폴더를 현재 사용자 전용으로 설정합니다.
 - PowerShell 프로필에 `autoresume`, `autoreset`, `codex` 명령을 추가합니다. 기존 내용과 인코딩(UTF-8, UTF-16)은 그대로 둡니다. CP949 같은 ANSI 인코딩 프로필이면 아무것도 바꾸지 않고 멈추므로, 메모장에서 'UTF-8(BOM)'으로 다시 저장한 뒤 설치하세요.
-- `~/.gemini`가 있으면 Antigravity `Stop` 훅을 `~/.gemini/config/hooks.json`에 등록합니다.
+- Antigravity `Stop` 훅 등록은 설치와 재설치에서 기본 해제되어 있습니다. Orca 밖에서 Antigravity CLI를 직접 실행한다면 설치 화면에서 이 옵션을 선택하세요. `~/.gemini`가 있으면 `~/.gemini/config/hooks.json`에 훅을 등록합니다.
 
 새 버전도 같은 방법으로 덮어 설치합니다. 제거는 **설정 → 앱**에서 AutoRes를 제거하면 됩니다. 상태 폴더 `%LOCALAPPDATA%\AutoRes`는 남겨 두므로 필요 없으면 직접 지우세요.
 
 ### zip으로 설치
 
-`autores-<버전>-x86_64-pc-windows-msvc.zip`을 풀고 그 폴더에서 `.\autores.exe install`을 실행해도 같은 설정이 됩니다. `codex`를 감싸지 않으려면 `--no-codex-wrapper`, Antigravity 훅을 건너뛰려면 `--no-antigravity`를 붙이세요. 이 방식의 제거는 `autores uninstall`이며, 실행 파일과 상태 폴더는 직접 지워야 합니다.
+`autores-<버전>-x86_64-pc-windows-msvc.zip`을 풀고 그 폴더에서 `.\autores.exe install`을 실행하세요. 이 명령은 `~/.gemini`가 있으면 기본으로 Antigravity 훅을 등록합니다. `codex`를 감싸지 않으려면 `--no-codex-wrapper`, Antigravity 훅을 건너뛰려면 `--no-antigravity`를 붙이세요. 이 방식의 제거는 `autores uninstall`이며, 실행 파일과 상태 폴더는 직접 지워야 합니다.
 
 ## 사용법
 
